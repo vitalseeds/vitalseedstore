@@ -982,6 +982,36 @@ class Vitalseedstore_Menu_Command extends WP_CLI_Command {
     }
 
     /**
+     * Add an "All <category>" link as the first child of a category menu item
+     *
+     * Parent items in a megamenu list their subcategories, so without this the
+     * parent category page itself (e.g. all vegetables) has no link in the panel.
+     *
+     * @param int $menu_id The menu term ID
+     * @param object $category Category object (with children)
+     * @param int $parent_menu_item_id The category's menu item ID
+     * @return int|null The new menu item ID, or null on failure
+     */
+    private function add_all_category_link($menu_id, $category, $parent_menu_item_id) {
+        $item_id = wp_update_nav_menu_item($menu_id, 0, array(
+            'menu-item-title' => 'All ' . $category->name,
+            'menu-item-url' => get_term_link($category),
+            'menu-item-status' => 'publish',
+            'menu-item-type' => 'custom',
+            'menu-item-classes' => 'menu-item-all-category',
+            'menu-item-parent-id' => (int) $parent_menu_item_id,
+            'menu-item-position' => 1,
+        ));
+
+        if (is_wp_error($item_id)) {
+            WP_CLI::warning("Failed to add 'All {$category->name}' link: " . $item_id->get_error_message());
+            return null;
+        }
+
+        return $item_id;
+    }
+
+    /**
      * Add categories to menu recursively
      *
      * @param int $menu_id The menu term ID
@@ -1065,16 +1095,23 @@ class Vitalseedstore_Menu_Command extends WP_CLI_Command {
 
             // Add children recursively
             if (!empty($category->children)) {
+                // Lead the submenu with an "All <category>" link
+                $all_item_id = $this->add_all_category_link($menu_id, $category, $menu_item_id);
+
                 // Recursively add child items
                 $child_item_ids = $this->add_categories_to_menu_with_tracking(
                     $menu_id,
                     $category->children,
                     $menu_item_id,
-                    0,
+                    $all_item_id ? 1 : 0,
                     $megamenu_display_mode,
                     $megamenu_submenu_display_mode,
                     $depth + 1
                 );
+
+                if ($all_item_id) {
+                    array_unshift($child_item_ids, $all_item_id);
+                }
 
                 $added_count += count($child_item_ids);
 
@@ -1165,15 +1202,22 @@ class Vitalseedstore_Menu_Command extends WP_CLI_Command {
 
             // Add children recursively
             if (!empty($category->children)) {
+                // Lead the submenu with an "All <category>" link
+                $all_item_id = $this->add_all_category_link($menu_id, $category, $menu_item_id);
+
                 $child_item_ids = $this->add_categories_to_menu_with_tracking(
                     $menu_id,
                     $category->children,
                     $menu_item_id,
-                    0,
+                    $all_item_id ? 1 : 0,
                     $megamenu_display_mode,
                     $megamenu_submenu_display_mode,
                     $depth + 1
                 );
+
+                if ($all_item_id) {
+                    array_unshift($child_item_ids, $all_item_id);
+                }
 
                 // If this item has grid mode, build the grid structure
                 if ($mode_to_set) {
@@ -1289,6 +1333,7 @@ class Vitalseedstore_Menu_Command extends WP_CLI_Command {
             WP_CLI::log($prefix . "- {$category->name} ({$category->slug})");
 
             if (!empty($category->children)) {
+                WP_CLI::log($prefix . "  - All {$category->name}");
                 $this->preview_menu_structure($category->children, $indent + 1);
             }
         }
