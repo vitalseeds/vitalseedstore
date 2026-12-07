@@ -144,3 +144,16 @@ entirely unless the active *"Remove fontawesome"* snippet (which deregisters
 `elementor-icons-fa-solid`/`-regular`/`-brands`) is retired at the same time. And
 run **Elementor → Tools → Font Awesome Upgrade** first, so no FA4 icon names are
 left relying on the shim.
+
+## Listing layout
+
+Under **Appearance > Customize > WooCommerce > Product Catalog**:
+
+| Setting | Options | Default |
+|---|---|---|
+| Category layout | Grid, List | Grid |
+| Product layout | List: compact, List: detailed, List: minimal, Grid | List: compact |
+| Remove "Seeds" from the end of category titles | on, off | off |
+
+The layouts apply to the shop, category, tag and product search pages. Code is in
+`includes/listing-layout.php`; the list styles are in `style.css`.

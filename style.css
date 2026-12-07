@@ -5,7 +5,7 @@
  Author:       Tom Readings
  Author URI:   https//github.com/vitalseeds
  Template:     storefront
- Version:      1.0.12
+ Version:      1.1.0
  Text Domain:  vitalseeds
 */
 
@@ -391,4 +391,125 @@ figcaption {
 /* Restore previous behaviour of centred h3 headings in elementor content */
 .elementor-widget-container h3 {
 	width: inherit;
+}
+
+/* LIST LAYOUTS (chosen in the Customizer, see includes/listing-layout.php) */
+
+body.vs-products-list .site-main ul.products li.product.type-product,
+body.vs-categories-list .site-main ul.products li.product.product-category {
+	--row-image: 140px;
+	--row-gap: 20px;
+	display: flow-root;
+	position: relative;
+	clear: both;
+	width: 100%;
+	margin: 0 0 1em;
+	padding-bottom: 1em;
+	border-bottom: 1px solid var(--light-grey);
+	text-align: left;
+}
+
+body.vs-products-list .site-main ul.products li.product.type-product .tp-image-wrapper,
+body.vs-products-list .site-main ul.products li.product.type-product .woocommerce-loop-product__link > img,
+body.vs-categories-list .site-main ul.products li.product.product-category a > img {
+	float: left;
+	width: var(--row-image);
+	margin: 0 var(--row-gap) 0 0;
+}
+
+body.vs-products-list .site-main ul.products li.product.type-product .tp-image-wrapper img {
+	width: 100%;
+	margin: 0;
+}
+
+/* Storefront clears all headings, which would push names below the image. */
+body.vs-products-list .site-main ul.products li.product.type-product h2,
+body.vs-categories-list .site-main ul.products li.product.product-category h2 {
+	clear: none;
+}
+
+/*
+ * Everything after the product link (description, button, and anything plugins
+ * add, such as the waitlist notice) is indented to stay clear of the image.
+ */
+body.vs-products-list .site-main ul.products li.product.type-product > :not(.woocommerce-loop-product__link) {
+	margin-left: calc(var(--row-image) + var(--row-gap));
+}
+
+.vs-row-description p {
+	margin-bottom: 0.5em;
+}
+
+.vs-row-description img {
+	display: none !important;
+}
+
+.vs-row-details {
+	margin-bottom: 0.75em;
+	font-size: 0.85em;
+}
+
+body.vs-categories-list .site-main ul.products li.product.product-category {
+	--row-image: 80px;
+}
+
+body.vs-products-minimal .site-main ul.products li.product.type-product {
+	--row-image: 64px;
+}
+
+@media (max-width: 767px) {
+	body.vs-products-list .site-main ul.products li.product.type-product {
+		--row-image: 90px;
+	}
+
+	body.vs-products-minimal .site-main ul.products li.product.type-product {
+		--row-image: 64px;
+	}
+}
+
+/* Desktop: compact and minimal rows move price and button to the right. */
+@media (min-width: 768px) {
+	body.vs-products-compact .site-main ul.products li.product.type-product {
+		padding-right: 190px;
+		min-height: calc(var(--row-image) + 1em);
+	}
+
+	body.vs-products-compact .site-main ul.products li.product.type-product .price,
+	body.vs-products-compact .site-main ul.products li.product.type-product > .button {
+		position: absolute;
+		right: 0;
+		margin: 0;
+		text-align: right;
+	}
+
+	body.vs-products-compact .site-main ul.products li.product.type-product .price {
+		top: 0;
+		width: 175px;
+	}
+
+	body.vs-products-compact .site-main ul.products li.product.type-product > .button {
+		top: 2.75em;
+	}
+
+	body.vs-products-minimal .site-main ul.products li.product.type-product {
+		padding-right: 360px;
+		min-height: calc(var(--row-image) + 1em);
+	}
+
+	body.vs-products-minimal .site-main ul.products li.product.type-product .price,
+	body.vs-products-minimal .site-main ul.products li.product.type-product > .button {
+		position: absolute;
+		top: 0.5em;
+		margin: 0;
+	}
+
+	body.vs-products-minimal .site-main ul.products li.product.type-product .price {
+		right: 185px;
+		width: 160px;
+		text-align: right;
+	}
+
+	body.vs-products-minimal .site-main ul.products li.product.type-product > .button {
+		right: 0;
+	}
 }

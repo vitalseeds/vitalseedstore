@@ -94,6 +94,7 @@ function dequeue_all_elementor_styles() {
 
 include_once('includes/performance.php');
 include_once('includes/woocommerce.php');
+include_once('includes/listing-layout.php');
 include_once('includes/breadcrumbs.php');
 include_once('includes/invoices.php');
 include_once('includes/growing_guide.php');
