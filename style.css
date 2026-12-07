@@ -513,3 +513,111 @@ body.vs-products-minimal .site-main ul.products li.product.type-product {
 		right: 0;
 	}
 }
+
+/* PRODUCT CARDS: whole card clickable on shop archive pages */
+
+body.vs-product-cards .site-main ul.products li.product.type-product {
+	position: relative;
+}
+
+/* Stretches the product link over the card; the link itself must stay unpositioned. */
+body.vs-product-cards .site-main ul.products li.product.type-product .woocommerce-loop-product__link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+
+/*
+ * Controls sit above the stretched link, as does the image so the image flipper
+ * still sees hover. :where() keeps specificity low so absolute buttons stay put.
+ */
+:where(.vs-product-cards ul.products li.product) :where(a:not(.woocommerce-loop-product__link), button, input, select, label, .tp-image-wrapper) {
+	position: relative;
+	z-index: 2;
+}
+
+/* The description link is pinned to the foot of every card. */
+body.vs-description-link .site-main ul.products li.product.type-product {
+	padding-bottom: 3em;
+}
+
+body.vs-description-link .site-main ul.products li.product.type-product > .vs-row-link {
+	position: absolute;
+	right: 0;
+	bottom: 0.75em;
+	left: 0;
+	margin: 0;
+	font-size: 0.9em;
+	line-height: 1.3;
+}
+
+body.vs-description-link .site-main ul.products li.product.type-product .vs-row-link a {
+	text-decoration: underline;
+}
+
+.vs-arrow {
+	display: inline-block;
+	margin-left: 0.3em;
+}
+
+body.vs-products-list.vs-description-link .site-main ul.products li.product.type-product > .vs-row-link {
+	left: calc(var(--row-image) + var(--row-gap));
+}
+
+/* List: let the foot padding overlap the image, so the link sits level with its base. */
+body.vs-products-list.vs-description-link .site-main ul.products li.product.type-product {
+	min-height: calc(var(--row-image) + 1em);
+}
+
+body.vs-products-list.vs-description-link .site-main ul.products li.product.type-product .tp-image-wrapper,
+body.vs-products-list.vs-description-link .site-main ul.products li.product.type-product .woocommerce-loop-product__link > img {
+	margin-bottom: -2em;
+}
+
+/* Grid: equal-height cards, so the links line up across each row. */
+body.vs-description-link:not(.vs-products-list) .site-main ul.products {
+	display: flex;
+	flex-wrap: wrap;
+}
+
+/* Storefront's clearfix pseudo-elements would otherwise take up grid cells. */
+body.vs-description-link:not(.vs-products-list) .site-main ul.products::before,
+body.vs-description-link:not(.vs-products-list) .site-main ul.products::after {
+	display: none;
+}
+
+@media (max-width: 767px) {
+	body.vs-description-link:not(.vs-products-list) .site-main ul.products li.product.type-product {
+		padding-bottom: 4em;
+	}
+}
+
+@media (min-width: 768px) and (hover: hover) {
+	body.vs-product-cards .site-main ul.products li.product.type-product:hover {
+		z-index: 3;
+		background: #fff;
+		border-radius: 6px;
+		/* The solid ring pads the raised card without shifting the layout. */
+		box-shadow: 0 0 0 10px #fff, 0 6px 18px 10px rgba(0, 0, 0, 0.12);
+		transform: translateY(-3px);
+	}
+
+	body.vs-product-cards .site-main ul.products li.product.type-product:hover .woocommerce-loop-product__title {
+		text-decoration: underline;
+	}
+
+	body.vs-product-cards .site-main ul.products li.product.type-product:hover .vs-arrow {
+		transform: translateX(3px);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	body.vs-product-cards .site-main ul.products li.product.type-product {
+		transition: box-shadow 0.15s ease, transform 0.15s ease;
+	}
+
+	.vs-arrow {
+		transition: transform 0.15s ease;
+	}
+}

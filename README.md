@@ -153,7 +153,13 @@ Under **Appearance > Customize > WooCommerce > Product Catalog**:
 |---|---|---|
 | Category layout | Grid, List | Grid |
 | Product layout | List: compact, List: detailed, List: detailed without SKU, categories and tags, List: minimal, Grid | List: compact |
+| Product description link | Growing guide & description, Full description, No link | Growing guide & description |
 | Remove "Seeds" from the end of category titles | on, off | off |
 
 The layouts apply to the shop, category, tag and product search pages. Code is in
 `includes/listing-layout.php`; the list styles are in `style.css`.
+
+The description link sits at the foot of each product. Products without a growing
+guide show "Full description" instead. On the same pages each product card is clickable as a whole (buttons and other links still work) and
+lifts slightly on hover on desktop. Compact text ends in "…" when there is more
+to read.
