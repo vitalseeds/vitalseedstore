@@ -27,6 +27,40 @@ function vitalseedstore_sort_subcategories_by_name($args)
 	return $args;
 }
 
+// Offer the tile title option under Customize > WooCommerce > Product Catalog.
+add_action('customize_register', 'vitalseedstore_customize_category_titles');
+function vitalseedstore_customize_category_titles($wp_customize)
+{
+	$wp_customize->add_setting('vitalseedstore_strip_seeds_suffix', array(
+		'default'           => false,
+		'sanitize_callback' => 'wp_validate_boolean',
+	));
+	$wp_customize->add_control('vitalseedstore_strip_seeds_suffix', array(
+		'type'    => 'checkbox',
+		'section' => 'woocommerce_product_catalog',
+		'label'   => __('Remove "Seeds" from the end of category titles', 'vitalseeds'),
+	));
+}
+
+// Drop a trailing "Seeds" word; a name that is only "Seeds" is left alone.
+function vitalseedstore_strip_seeds_suffix($name)
+{
+	return preg_replace('/\s+seeds$/iu', '', trim($name));
+}
+
+// Print a category tile title, shortened when the theme option is on.
+function vitalseedstore_category_tile_title($category)
+{
+	if (get_theme_mod('vitalseedstore_strip_seeds_suffix', false)) {
+		// Clone so the thumbnail alt text and other hooks keep the full name.
+		$category = clone $category;
+		$category->name = vitalseedstore_strip_seeds_suffix($category->name);
+	}
+	woocommerce_template_loop_category_title($category);
+}
+remove_action('woocommerce_shop_loop_subcategory_title', 'woocommerce_template_loop_category_title', 10);
+add_action('woocommerce_shop_loop_subcategory_title', 'vitalseedstore_category_tile_title', 10);
+
 add_filter('woocommerce_sale_flash', 'wc_custom_replace_sale_text');
 function wc_custom_replace_sale_text($html)
 {
