@@ -86,6 +86,18 @@ function vitalseedstore_layout_body_class($classes)
 	return $classes;
 }
 
+// Plain text of the first sentence: it ends at . ! or ? followed by a capital letter.
+function vitalseedstore_first_sentence($html)
+{
+	$text = trim(html_entity_decode(wp_strip_all_tags(strip_shortcodes($html)), ENT_QUOTES, 'UTF-8'));
+	$ends = '/[.!?]["\'”’)]*(?=\s+["\'“‘(]?\p{Lu})/u';
+	if (!preg_match($ends, $text, $match, PREG_OFFSET_CAPTURE)) {
+		return $text;
+	}
+	// The offset is in bytes, so substr rather than mb_substr.
+	return substr($text, 0, $match[0][1] + strlen($match[0][0]));
+}
+
 // Print the description (and details) for a product row.
 // Priority 7 is after the product link closes, so links inside are not nested.
 add_action('woocommerce_after_shop_loop_item', 'vitalseedstore_product_row_details', 7);
@@ -101,7 +113,8 @@ function vitalseedstore_product_row_details()
 	$description = $product->get_short_description();
 
 	if ($layout === 'compact' && $description) {
-		$excerpt = wp_trim_words(strip_shortcodes($description), 30, '&hellip;');
+		// The word limit only guards against text with no sentence break.
+		$excerpt = wp_trim_words(esc_html(vitalseedstore_first_sentence($description)), 50, '&hellip;');
 		echo '<div class="vs-row-description"><p>' . wp_kses_post($excerpt) . '</p></div>';
 	}
 
