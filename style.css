@@ -5,7 +5,7 @@
  Author:       Tom Readings
  Author URI:   https//github.com/vitalseeds
  Template:     storefront
- Version:      1.2.2
+ Version:      1.2.4
  Text Domain:  vitalseeds
 */
 
@@ -568,6 +568,8 @@ body.vs-description-link .site-main ul.products li.product.type-product .vs-row-
 }
 
 body.vs-products-list.vs-description-link .site-main ul.products li.product.type-product > .vs-row-link {
+	/* The extra 2px lines the underline up with the bottom of the image. */
+	bottom: calc(0.75em + 2px);
 	left: calc(var(--row-image) + var(--row-gap));
 }
 
@@ -601,15 +603,25 @@ body.vs-description-link:not(.vs-products-list) .site-main ul.products::after {
 
 @media (min-width: 768px) and (hover: hover) {
 	body.vs-product-cards .site-main ul.products li.product.type-product:hover {
+		/* Makes a stacking context, so the highlight stays behind the contents. */
 		z-index: 3;
-		background: #fff;
-		/* Solid, unblurred ring: pads a grid card without shifting the layout. */
-		box-shadow: 0 0 0 10px #fff;
 	}
 
-	/* Rows pad sideways only, so the highlight stops at the dividing lines. */
-	body.vs-product-cards.vs-products-list .site-main ul.products li.product.type-product:hover {
-		box-shadow: -10px 0 0 #fff, 10px 0 0 #fff;
+	/* A separate layer, so rounding it does not curve the row's dividing line. */
+	body.vs-product-cards .site-main ul.products li.product.type-product:hover::before {
+		content: "";
+		position: absolute;
+		inset: -10px;
+		z-index: -1;
+		background: #fff;
+		border-radius: 6px;
+		pointer-events: none;
+	}
+
+	/* Rows extend sideways only, so the highlight stops at the dividing lines. */
+	body.vs-product-cards.vs-products-list .site-main ul.products li.product.type-product:hover::before {
+		display: block;
+		inset: 0 -10px;
 	}
 
 	body.vs-product-cards .site-main ul.products li.product.type-product:hover .woocommerce-loop-product__title {
