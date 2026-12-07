@@ -5,7 +5,7 @@
  Author:       Tom Readings
  Author URI:   https//github.com/vitalseeds
  Template:     storefront
- Version:      1.1.0
+ Version:      1.2.0
  Text Domain:  vitalseeds
 */
 
@@ -518,6 +518,11 @@ body.vs-products-minimal .site-main ul.products li.product.type-product {
 
 body.vs-product-cards .site-main ul.products li.product.type-product {
 	position: relative;
+}
+
+/* Off-white page, so the white hovered card stands out. */
+body.vs-product-cards {
+	background-color: #f9fafb;
 }
 
 /* Stretches the product link over the card; the link itself must stay unpositioned. */
