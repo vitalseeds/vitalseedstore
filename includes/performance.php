@@ -166,35 +166,6 @@ function vitalseedstore_is_iconless_page()
 }
 
 /**
- * Whether the current page is known not to render the grid/list view toggle.
- *
- * woocommerce-grid-list-view registers its own copy of FontAwesome 4 under the
- * generic 'font-awesome' handle (berocket/framework.php) and enqueues it on
- * every frontend page. The toggle it draws — fa-bars and fa-th — only appears on
- * product category archives.
- *
- * Product archives are deliberately left alone, including the shop page. The
- * shop page currently shows no toggle (it is an Elementor-built page listing
- * category tiles rather than a product loop) but its layout is editable, so
- * excluding it here would be a trap for whoever changes it next.
- *
- * @return bool
- */
-function vitalseedstore_is_gridlist_iconless_page()
-{
-	if (!function_exists('is_woocommerce')) {
-		return false;
-	}
-
-	$iconless = is_product()
-		|| is_cart()
-		|| is_checkout()
-		|| is_account_page();
-
-	return (bool) apply_filters('vitalseedstore_gridlist_iconless_page', $iconless);
-}
-
-/**
  * Drop Elementor's icon stylesheets on WooCommerce pages.
  *
  * Elementor enqueues these on every page regardless of whether any icon is
@@ -225,12 +196,6 @@ function vitalseedstore_lean_icons()
 		}
 
 		wp_dequeue_script('font-awesome-4-shim');
-	}
-
-	// woocommerce-grid-list-view's own FontAwesome copy, on a narrower rule —
-	// its toggle still needs the font on category archives.
-	if (vitalseedstore_is_gridlist_iconless_page()) {
-		wp_dequeue_style('font-awesome');
 	}
 }
 // Priority 100: Elementor enqueues its frontend styles at 20, and triggers the

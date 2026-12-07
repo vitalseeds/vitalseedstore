@@ -61,6 +61,14 @@ function vitalseedstore_category_tile_title($category)
 remove_action('woocommerce_shop_loop_subcategory_title', 'woocommerce_template_loop_category_title', 10);
 add_action('woocommerce_shop_loop_subcategory_title', 'vitalseedstore_category_tile_title', 10);
 
+// Category pages list every product, so they need no per-page selector or paging.
+// Priority 100 runs after Storefront's own per-page filter.
+add_filter('loop_shop_per_page', 'vitalseedstore_show_all_category_products', 100);
+function vitalseedstore_show_all_category_products($per_page)
+{
+	return is_product_category() ? -1 : $per_page;
+}
+
 add_filter('woocommerce_sale_flash', 'wc_custom_replace_sale_text');
 function wc_custom_replace_sale_text($html)
 {

@@ -103,25 +103,6 @@ and account pages. The webfonts (`eicons.woff2` ~101KB, `fa-solid-900.woff2`
 family is actually rendered, so removing the stylesheets removes the fonts as a
 consequence.
 
-The switch also drops `woocommerce-grid-list-view`'s own FontAwesome 4 copy
-(7.8KB, registered under the generic `font-awesome` handle), but on a narrower
-rule — that plugin's grid/list toggle draws `fa-bars` and `fa-th` on category
-archives and genuinely needs it there:
-
-| Page | Elementor icon CSS | grid/list FontAwesome |
-|---|---|---|
-| product | dropped | dropped |
-| cart / checkout / account | dropped | dropped |
-| category archive | dropped | **kept** |
-| shop | dropped | **kept** |
-| everything else | kept | kept |
-
-Shop keeps the grid/list stylesheet even though it currently shows no toggle —
-it is an Elementor-built page listing category tiles rather than a product loop,
-but that layout is editable, so excluding it would be a trap for whoever changes
-it next. Override with the `vitalseedstore_gridlist_iconless_page` filter if you
-want it dropped there too.
-
 #### Turning it on
 
 In `wp-config.php`:
