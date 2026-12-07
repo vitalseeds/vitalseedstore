@@ -161,5 +161,5 @@ The layouts apply to the shop, category, tag and product search pages. Code is i
 
 The description link sits at the foot of each product. Products without a growing
 guide show "Full description" instead. On the same pages each product card is clickable as a whole (buttons and other links still work) and
-lifts slightly on hover on desktop. Compact text ends in "…" when there is more
+turns white on hover on desktop. Compact text ends in "…" when there is more
 to read.

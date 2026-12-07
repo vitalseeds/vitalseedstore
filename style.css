@@ -5,7 +5,7 @@
  Author:       Tom Readings
  Author URI:   https//github.com/vitalseeds
  Template:     storefront
- Version:      1.2.0
+ Version:      1.2.2
  Text Domain:  vitalseeds
 */
 
@@ -403,7 +403,8 @@ body.vs-categories-list .site-main ul.products li.product.product-category {
 	position: relative;
 	clear: both;
 	width: 100%;
-	margin: 0 0 1em;
+	margin: 0;
+	padding-top: 1em;
 	padding-bottom: 1em;
 	border-bottom: 1px solid var(--light-grey);
 	text-align: left;
@@ -471,7 +472,7 @@ body.vs-products-minimal .site-main ul.products li.product.type-product {
 @media (min-width: 768px) {
 	body.vs-products-compact .site-main ul.products li.product.type-product {
 		padding-right: 190px;
-		min-height: calc(var(--row-image) + 1em);
+		min-height: calc(var(--row-image) + 2em);
 	}
 
 	body.vs-products-compact .site-main ul.products li.product.type-product .price,
@@ -483,23 +484,23 @@ body.vs-products-minimal .site-main ul.products li.product.type-product {
 	}
 
 	body.vs-products-compact .site-main ul.products li.product.type-product .price {
-		top: 0;
+		top: 1em;
 		width: 175px;
 	}
 
 	body.vs-products-compact .site-main ul.products li.product.type-product > .button {
-		top: 2.75em;
+		top: 3.75em;
 	}
 
 	body.vs-products-minimal .site-main ul.products li.product.type-product {
 		padding-right: 360px;
-		min-height: calc(var(--row-image) + 1em);
+		min-height: calc(var(--row-image) + 2em);
 	}
 
 	body.vs-products-minimal .site-main ul.products li.product.type-product .price,
 	body.vs-products-minimal .site-main ul.products li.product.type-product > .button {
 		position: absolute;
-		top: 0.5em;
+		top: 1.5em;
 		margin: 0;
 	}
 
@@ -572,7 +573,7 @@ body.vs-products-list.vs-description-link .site-main ul.products li.product.type
 
 /* List: let the foot padding overlap the image, so the link sits level with its base. */
 body.vs-products-list.vs-description-link .site-main ul.products li.product.type-product {
-	min-height: calc(var(--row-image) + 1em);
+	min-height: calc(var(--row-image) + 2em);
 }
 
 body.vs-products-list.vs-description-link .site-main ul.products li.product.type-product .tp-image-wrapper,
@@ -602,14 +603,18 @@ body.vs-description-link:not(.vs-products-list) .site-main ul.products::after {
 	body.vs-product-cards .site-main ul.products li.product.type-product:hover {
 		z-index: 3;
 		background: #fff;
-		border-radius: 6px;
-		/* The solid ring pads the raised card without shifting the layout. */
-		box-shadow: 0 0 0 10px #fff, 0 6px 18px 10px rgba(0, 0, 0, 0.12);
-		transform: translateY(-3px);
+		/* Solid, unblurred ring: pads a grid card without shifting the layout. */
+		box-shadow: 0 0 0 10px #fff;
+	}
+
+	/* Rows pad sideways only, so the highlight stops at the dividing lines. */
+	body.vs-product-cards.vs-products-list .site-main ul.products li.product.type-product:hover {
+		box-shadow: -10px 0 0 #fff, 10px 0 0 #fff;
 	}
 
 	body.vs-product-cards .site-main ul.products li.product.type-product:hover .woocommerce-loop-product__title {
-		text-decoration: underline;
+		/* Slightly heavier without re-wrapping; the fonts have no weight between regular and bold. */
+		-webkit-text-stroke: 0.4px currentColor;
 	}
 
 	body.vs-product-cards .site-main ul.products li.product.type-product:hover .vs-arrow {
@@ -618,10 +623,6 @@ body.vs-description-link:not(.vs-products-list) .site-main ul.products::after {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	body.vs-product-cards .site-main ul.products li.product.type-product {
-		transition: box-shadow 0.15s ease, transform 0.15s ease;
-	}
-
 	.vs-arrow {
 		transition: transform 0.15s ease;
 	}
