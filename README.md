@@ -152,7 +152,7 @@ Under **Appearance > Customize > WooCommerce > Product Catalog**:
 | Setting | Options | Default |
 |---|---|---|
 | Category layout | Grid, List | Grid |
-| Product layout | List: compact, List: detailed, List: minimal, Grid | List: compact |
+| Product layout | List: compact, List: detailed, List: detailed without categories and tags, List: minimal, Grid | List: compact |
 | Remove "Seeds" from the end of category titles | on, off | off |
 
 The layouts apply to the shop, category, tag and product search pages. Code is in

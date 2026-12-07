@@ -21,6 +21,7 @@ function vitalseedstore_layout_choices($setting)
 		'vitalseedstore_product_layout' => array(
 			'compact'  => __('List: compact (short description)', 'vitalseeds'),
 			'detailed' => __('List: detailed (full description, SKU, categories, tags)', 'vitalseeds'),
+			'detailed-no-terms' => __('List: detailed, without categories and tags', 'vitalseeds'),
 			'minimal'  => __('List: minimal (no description)', 'vitalseeds'),
 			'grid'     => __('Grid', 'vitalseeds'),
 		),
@@ -118,7 +119,7 @@ function vitalseedstore_product_row_details()
 		echo '<div class="vs-row-description"><p>' . wp_kses_post($excerpt) . '</p></div>';
 	}
 
-	if ($layout !== 'detailed') {
+	if ($layout !== 'detailed' && $layout !== 'detailed-no-terms') {
 		return;
 	}
 
@@ -126,10 +127,17 @@ function vitalseedstore_product_row_details()
 		echo '<div class="vs-row-description">' . wp_kses_post(apply_filters('woocommerce_short_description', $description)) . '</div>';
 	}
 
-	$details = array_filter(array(
-		$product->get_sku() ? esc_html__('SKU:', 'vitalseeds') . ' ' . esc_html($product->get_sku()) : '',
-		wc_get_product_category_list($product->get_id(), ', ', esc_html__('Categories:', 'vitalseeds') . ' '),
-		wc_get_product_tag_list($product->get_id(), ', ', esc_html__('Tags:', 'vitalseeds') . ' '),
-	));
-	echo '<div class="vs-row-details">' . wp_kses_post(implode(' &middot; ', $details)) . '</div>';
+	$details = array();
+	if ($product->get_sku()) {
+		$details[] = esc_html__('SKU:', 'vitalseeds') . ' ' . esc_html($product->get_sku());
+	}
+	if ($layout === 'detailed') {
+		$details[] = wc_get_product_category_list($product->get_id(), ', ', esc_html__('Categories:', 'vitalseeds') . ' ');
+		$details[] = wc_get_product_tag_list($product->get_id(), ', ', esc_html__('Tags:', 'vitalseeds') . ' ');
+	}
+
+	$details = array_filter($details);
+	if ($details) {
+		echo '<div class="vs-row-details">' . wp_kses_post(implode(' &middot; ', $details)) . '</div>';
+	}
 }
