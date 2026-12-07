@@ -16,6 +16,17 @@ if (!function_exists('loop_columns')) {
 		return 4; // 4 products per row
 	}
 }
+// List category tiles A-Z instead of in the admin drag-and-drop order.
+add_filter('woocommerce_product_subcategories_args', 'vitalseedstore_sort_subcategories_by_name');
+function vitalseedstore_sort_subcategories_by_name($args)
+{
+	$args['orderby'] = 'name';
+	$args['order'] = 'ASC';
+	// Older WooCommerce passes this, and it overrides orderby.
+	$args['menu_order'] = false;
+	return $args;
+}
+
 add_filter('woocommerce_sale_flash', 'wc_custom_replace_sale_text');
 function wc_custom_replace_sale_text($html)
 {
